@@ -1,0 +1,11 @@
+body { margin:0; background:#0d0a14; color:#f3eaff; font-family:system-ui,sans-serif; }
+header { display:flex; gap:1rem; align-items:baseline; padding:.6rem 1rem; }
+h1 { margin:0; letter-spacing:.3em; color:#c084fc; }
+main { display:flex; gap:1rem; padding:0 1rem 1rem; }
+canvas { background:#130e20; border:1px solid #3a2a55; border-radius:.5rem; }
+aside { display:flex; flex-direction:column; gap:.5rem; min-width:250px; }
+button { background:#c084fc; border:0; border-radius:.4rem; padding:.6rem; font-weight:700; cursor:pointer; }
+.small { font-size:.8rem; color:#b3a6cc; }
+.hidden { display:none; }
+#cam { width:250px; border-radius:.5rem; }
+.score { background:#1a1428; border-radius:.4rem; padding:.45rem .6rem; margin:.3rem 0; }

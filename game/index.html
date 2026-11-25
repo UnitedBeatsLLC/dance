@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DANCE</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><h1>DANCE</h1><div>psytrance only - with your friends, inside the TV</div></header>
+<main>
+  <canvas id="stage" width="960" height="560"></canvas>
+  <aside>
+    <label>Players (1-4) <input id="players" type="number" value="2" min="1" max="4"></label>
+    <label>Set minutes <input id="minutes" type="number" value="60" min="1" max="90"></label>
+    <button id="startBtn">START SET (Enter)</button>
+    <button id="camBtn">CAMERA PREVIEW</button>
+    <video id="cam" autoplay playsinline muted class="hidden"></video>
+    <div id="scores"></div>
+    <p class="small">Mirror mode (no camera needed): when a move lights up, hit its key -
+    <b>Q</b> Hands Up, <b>W</b> Step Left, <b>E</b> Step Right, <b>R</b> Cross Arms, <b>T</b> Jump Jack, <b>Y</b> Kick Front.
+    Extra players join on the same keys - last key in the window scores for everyone still dancing together, or give each dancer their own keyboard row in settings later.
+    Camera pose tracking plugs into the same scoring core when MediaPipe Pose is loaded.</p>
+  </aside>
+</main>
+<script type="module" src="game.js"></script>
+</body>
+</html>

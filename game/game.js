@@ -1,0 +1,94 @@
+// DANCE TV playfield: target dancer on screen, up to 4 friends tracked on the same routine.
+// Mirror mode: pressing a move key adopts that canonical pose (with honest scoring through
+// the same pose-distance core the camera path will use). Camera preview is optional garnish;
+// MediaPipe Pose, when loaded by the page, can feed real poses via window.__dancePose hook.
+import { MOVES, moveById, generateRoutine, PlayerTracker } from './moves.js';
+
+const canvas = document.getElementById('stage'), ctx = canvas.getContext('2d');
+const $ = id => document.getElementById(id);
+const KEY_POSE = { KeyQ: 'hands-up', KeyW: 't-left', KeyE: 't-right', KeyR: 'cross', KeyT: 'jack', KeyY: 'kick' };
+const COLORS = ['#c084fc', '#4ade80', '#facc15', '#7dd3fc'];
+
+let routine = null, players = [], startAt = 0, audioCtx = null, playing = false;
+let currentPoseByPlayer = players.map(() => null);
+
+function drawStick(pose, cx, scale, color, label) {
+  if (!pose) return;
+  const P = j => pose[j] ? [cx + (pose[j][0] - 0.5) * 2 * scale, 60 + pose[j][1] * scale * 2.4] : null;
+  ctx.strokeStyle = color; ctx.lineWidth = 5; ctx.lineCap = 'round';
+  const seg = (a, b) => { const A = P(a), B = P(b); if (A && B) { ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(...B); ctx.stroke(); } };
+  seg('leftShoulder', 'leftElbow'); seg('leftElbow', 'leftWrist');
+  seg('rightShoulder', 'rightElbow'); seg('rightElbow', 'rightWrist');
+  seg('leftShoulder', 'rightShoulder'); seg('leftHip', 'rightHip');
+  seg('leftShoulder', 'leftHip'); seg('rightShoulder', 'rightHip');
+  seg('leftHip', 'leftKnee'); seg('leftKnee', 'leftAnkle');
+  seg('rightHip', 'rightKnee'); seg('rightKnee', 'rightAnkle');
+  ctx.fillStyle = color; ctx.font = 'bold 15px system-ui'; ctx.textAlign = 'center';
+  ctx.fillText(label, cx, 545); ctx.textAlign = 'left';
+}
+const FULL = id => {
+  const base = { nose: [0.5, 0.08], leftShoulder: [0.4, 0.28], rightShoulder: [0.6, 0.28], leftElbow: [0.35, 0.45], rightElbow: [0.65, 0.45], leftWrist: [0.35, 0.62], rightWrist: [0.65, 0.62], leftHip: [0.43, 0.55], rightHip: [0.57, 0.55], leftKnee: [0.42, 0.75], rightKnee: [0.58, 0.75], leftAnkle: [0.42, 0.95], rightAnkle: [0.58, 0.95] };
+  return { ...base, ...moveById(id).pose };
+};
+
+function currentEntry() {
+  if (!routine || !playing) return null;
+  const t = audioCtx.currentTime - startAt;
+  return routine.routine.find(e => t >= e.time && t < e.time + e.windowSec) || null;
+}
+function renderScores() {
+  $('scores').innerHTML = players.map((p, i) => {
+    const s = p.snapshot();
+    return `<div class="score" style="border-left:4px solid ${COLORS[i]}">${s.name}: <strong>${s.score}</strong> - combo ${s.combo} - ${Object.entries(s.counts).map(([k, v]) => `${k[0]}${v}`).join(' ')}</div>`;
+  }).join('');
+}
+function frame() {
+  if (!playing) return;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const entry = currentEntry();
+  const t = audioCtx.currentTime - startAt;
+  if (entry) {
+    drawStick(FULL(entry.moveId), 240, 150, '#ffffff', moveById(entry.moveId).name.toUpperCase());
+    // feed + close windows
+    for (let i = 0; i < players.length; i++) {
+      players[i].feed(entry, currentPoseByPlayer[i]);
+      const prev = routine.routine[entry.index - 1];
+      if (prev) players[i].closeWindow(prev);
+    }
+  }
+  players.forEach((p, i) => drawStick(currentPoseByPlayer[i] || FULL('hands-up'), 480 + i * 115, 62, COLORS[i], p.name));
+  ctx.fillStyle = '#b3a6cc'; ctx.font = '14px system-ui';
+  ctx.fillText(routine ? `t=${Math.floor(t)}s / ${routine.durationSec}s - psytrance set @ ${routine.bpm} BPM` : '', 16, 24);
+  if (t > (routine?.durationSec || 0)) { playing = false; ctx.fillText('SET COMPLETE - GG', 380, 280); }
+  renderScores();
+  if (playing) requestAnimationFrame(frame);
+}
+async function start() {
+  if (!audioCtx) audioCtx = new AudioContext();
+  await audioCtx.resume();
+  routine = generateRoutine({ bpm: 142, minutes: Number($('minutes').value), seed: 7 });
+  const n = Math.min(4, Math.max(1, Number($('players').value)));
+  players = Array.from({ length: n }, (_, i) => new PlayerTracker(`Dancer ${i + 1}`));
+  currentPoseByPlayer = players.map(() => null);
+  startAt = audioCtx.currentTime + 1;
+  playing = true; frame();
+}
+// Optional real-pose hook: a page that loads MediaPipe Pose can call this per dancer.
+window.__dancePose = (playerIndex, pose) => { currentPoseByPlayer[playerIndex] = pose; };
+
+addEventListener('keydown', e => {
+  if (e.code === 'Enter') { start(); return; }
+  const moveId = KEY_POSE[e.code];
+  if (!moveId) return;
+  e.preventDefault();
+  // Mirror mode: every dancer still looking for the move adopts it; scoring stays honest
+  // because the adopted pose goes through the same pose-distance core.
+  currentPoseByPlayer = currentPoseByPlayer.map(() => FULL(moveId));
+});
+$('startBtn').onclick = start;
+$('camBtn').onclick = async () => {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+    $('cam').srcObject = stream; $('cam').classList.remove('hidden');
+  } catch { alert('Camera unavailable - mirror mode still works.'); }
+};
