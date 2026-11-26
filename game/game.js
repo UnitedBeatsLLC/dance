@@ -98,3 +98,17 @@ $('camBtn').onclick = async () => {
     $('cam').srcObject = stream; $('cam').classList.remove('hidden');
   } catch { alert('Camera unavailable - mirror mode still works.'); }
 };
+let poseFeed = null;
+$('poseBtn').onclick = async () => {
+  if (poseFeed) { poseFeed.stop(); poseFeed = null; $('poseStat').textContent = 'Pose: mirror mode (tracking stopped)'; return; }
+  try {
+    const { startPoseFeed } = await import('./posefeed.js');
+    $('cam').classList.remove('hidden');
+    poseFeed = await startPoseFeed($('cam'), poses => window.__dancePersons(poses), {
+      onStatus: s => { $('poseStat').textContent = 'Pose: ' + s; },
+    });
+    $('poseStat').textContent = 'Pose: tracking live - dance in frame! (click again to stop)';
+  } catch (e) {
+    $('poseStat').textContent = 'Pose unavailable: ' + e.message;
+  }
+};

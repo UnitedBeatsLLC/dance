@@ -1,5 +1,5 @@
 # Version
 
-**0.2.0** - 2026-11-25. Multi-dancer zone splitting (game/zones.js): MediaPipe multi-pose frames are assigned to stable player slots by nearest-centroid continuity - crossing dancers keep their scores; left-to-right stage entry, 4-player cap, tested (4 new tests). Wired via window.__dancePersons.
+**0.3.0** - 2026-11-25. Camera pose feed wired: MediaPipe PoseLandmarker (CDN, on-device) -> landmarksToPose -> ZoneAssigner -> trackers, with honest status + mirror-mode fallback. Conversion core tested (11/11 total).
 
-**0.1.0** - 2026-11-24. Pose-matching core, mirror mode, independent trackers.
+**0.2.1** - velocity-predicted zones. **0.2.0** - zone splitting. **0.1.0** - core.
