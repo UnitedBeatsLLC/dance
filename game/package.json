@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "description": "DANCE: Kinect-inspired Just Dance / Dance Evolution style TV multiplayer over psytrance sets only.",
-  "scripts": { "start": "node server.js", "test": "node --test test/moves.test.js" },
+  "scripts": { "start": "node server.js", "test": "node --test test/moves.test.js test/zones.test.js" },
   "engines": { "node": ">=22" }
 }

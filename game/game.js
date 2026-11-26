@@ -70,10 +70,16 @@ async function start() {
   const n = Math.min(4, Math.max(1, Number($('players').value)));
   players = Array.from({ length: n }, (_, i) => new PlayerTracker(`Dancer ${i + 1}`));
   currentPoseByPlayer = players.map(() => null);
+  if (typeof zoneAssigner !== 'undefined') zoneAssigner.reset();
   startAt = audioCtx.currentTime + 1;
   playing = true; frame();
 }
-// Optional real-pose hook: a page that loads MediaPipe Pose can call this per dancer.
+// Real-pose hooks. MediaPipe multi-pose calls __dancePersons with every person
+// found in the frame; ZoneAssigner keeps dancers in stable slots across frames
+// (no score swaps when friends cross). __dancePose (single, per-slot) also works.
+import { ZoneAssigner } from './zones.js';
+const zoneAssigner = new ZoneAssigner(4);
+window.__dancePersons = persons => { currentPoseByPlayer = zoneAssigner.assign(persons); };
 window.__dancePose = (playerIndex, pose) => { currentPoseByPlayer[playerIndex] = pose; };
 
 addEventListener('keydown', e => {
