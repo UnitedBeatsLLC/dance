@@ -24,12 +24,16 @@ export class ZoneAssigner {
     const cents = persons.map(centroid);
     const out = new Array(this.maxPlayers).fill(null);
     const used = new Set();
-    // 1) match existing slots to nearest person (continuity - no swaps on cross)
+    // 1) match existing slots by predicted position (centroid + velocity).
+    //    Prediction is what survives a crossing: plain nearest-centroid swaps
+    //    identities the moment two dancers pass through each other.
     const pairs = [];
     this.slots.forEach((slot, si) => {
+      if (!slot) return;
+      const px = slot.centroid[0] + (slot.vel?.[0] || 0);
+      const py = slot.centroid[1] + (slot.vel?.[1] || 0);
       cents.forEach((c, pi) => {
-        if (used.has(pi)) return;
-        pairs.push({ si, pi, d: Math.hypot(c[0] - slot.centroid[0], c[1] - slot.centroid[1]) });
+        pairs.push({ si, pi, d: Math.hypot(c[0] - px, c[1] - py) });
       });
     });
     pairs.sort((a, b) => a.d - b.d);
@@ -38,7 +42,8 @@ export class ZoneAssigner {
       if (matchedSlots.has(si) || used.has(pi) || d > 0.35) continue;
       matchedSlots.add(si); used.add(pi);
       out[si] = persons[pi];
-      this.slots[si] = { centroid: cents[pi] };
+      const prev = this.slots[si].centroid;
+      this.slots[si] = { centroid: cents[pi], vel: [cents[pi][0] - prev[0], cents[pi][1] - prev[1]] };
     }
     // 2) new persons fill free slots left-to-right (stage order on entry)
     const newcomers = cents.map((c, pi) => ({ c, pi })).filter(({ pi }) => !used.has(pi))
@@ -47,8 +52,7 @@ export class ZoneAssigner {
       if (this.slots.length >= this.maxPlayers && out.every(Boolean)) break;
       let si = out.findIndex(v => v === null);
       if (si === -1) break;
-      if (!this.slots[si]) this.slots[si] = { centroid: c };
-      else this.slots[si] = { centroid: c };
+      this.slots[si] = { centroid: c, vel: [0, 0] };
       out[si] = persons[pi];
       used.add(pi);
     }
