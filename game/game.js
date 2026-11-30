@@ -2,7 +2,7 @@
 // Mirror mode: pressing a move key adopts that canonical pose (with honest scoring through
 // the same pose-distance core the camera path will use). Camera preview is optional garnish;
 // MediaPipe Pose, when loaded by the page, can feed real poses via window.__dancePose hook.
-import { MOVES, moveById, generateRoutine, PlayerTracker } from './moves.js';
+import { MOVES, moveById, generateRoutine, PlayerTracker, presetById } from './moves.js';
 
 const canvas = document.getElementById('stage'), ctx = canvas.getContext('2d');
 const $ = id => document.getElementById(id);
@@ -66,7 +66,7 @@ function frame() {
 async function start() {
   if (!audioCtx) audioCtx = new AudioContext();
   await audioCtx.resume();
-  routine = generateRoutine({ bpm: 142, minutes: Number($('minutes').value), seed: 7 });
+  routine = generateRoutine({ bpm: Number($('bpm').value), minutes: Number($('minutes').value), seed: 7 });
   const n = Math.min(4, Math.max(1, Number($('players').value)));
   players = Array.from({ length: n }, (_, i) => new PlayerTracker(`Dancer ${i + 1}`));
   currentPoseByPlayer = players.map(() => null);
@@ -103,6 +103,12 @@ setInterval(async () => {
     }
   } catch { /* server without controller API (static hosting): mirror/camera only */ }
 }, 400);
+
+$('preset').onchange = e => {
+  if (e.target.value === 'custom') return;
+  const p = presetById(e.target.value);
+  $('bpm').value = p.bpm; $('minutes').value = p.minutes;
+};
 
 $('startBtn').onclick = start;
 $('camBtn').onclick = async () => {

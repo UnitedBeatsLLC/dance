@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { MOVES, moveById, poseDistance, gradeForDistance, generateRoutine, PlayerTracker } from '../moves.js';
+import { MOVES, moveById, poseDistance, gradeForDistance, generateRoutine, PlayerTracker, SET_PRESETS, presetById } from '../moves.js';
 
 test('pose distance: identical pose is zero and grades PERFECT', () => {
   const p = moveById('hands-up').pose;
@@ -21,6 +21,18 @@ test('routine: hour of psytrance at 142bpm, one move per bar, phrase pattern', (
   assert.ok(r.routine.length > 2000, `moves=${r.routine.length}`);
   assert.ok(Math.abs(r.secPerMove - 4 * 60 / 142) < 1e-9);
   assert.ok(r.routine.every(e => MOVES.some(m => m.id === e.moveId)));
+});
+
+test('presets: all valid psytrance sets, fallback is Classic Psy Night', () => {
+  assert.equal(SET_PRESETS.length, 5);
+  for (const p of SET_PRESETS) {
+    assert.ok(p.bpm >= 120 && p.bpm <= 150, p.id);
+    const r = generateRoutine({ bpm: p.bpm, minutes: 2, seed: 3 });
+    assert.equal(r.bpm, p.bpm);
+    assert.ok(Math.abs(r.secPerMove - 4 * 60 / p.bpm) < 1e-9);
+  }
+  assert.equal(presetById('nope').id, 'classic');
+  assert.equal(presetById('peak').bpm, 145);
 });
 
 test('multiplayer: trackers on the same routine score independently', () => {

@@ -43,6 +43,16 @@ export function mulberry32(seed) {
   };
 }
 
+// Party presets: the set builder's one-tap choices. Psytrance only, by design.
+export const SET_PRESETS = [
+  { id: 'warmup', name: 'Warm-Up Flow', bpm: 128, minutes: 30 },
+  { id: 'classic', name: 'Classic Psy Night', bpm: 142, minutes: 60 },
+  { id: 'peak', name: 'Peak Hour', bpm: 145, minutes: 45 },
+  { id: 'marathon', name: 'Full Marathon', bpm: 140, minutes: 90 },
+  { id: 'chill', name: 'Chill Closer', bpm: 122, minutes: 20 },
+];
+export const presetById = id => SET_PRESETS.find(p => p.id === id) || SET_PRESETS[1];
+
 // Psytrance routine: a move every 4 beats (one bar at 4/4), phrases of 8 moves that
 // repeat with variation - simple, learnable, made for dancing with friends, not exams.
 export function generateRoutine({ bpm = 142, minutes = 60, seed = 1 } = {}) {

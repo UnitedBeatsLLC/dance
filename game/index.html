@@ -10,7 +10,16 @@
   <canvas id="stage" width="960" height="560"></canvas>
   <aside>
     <label>Players (1-4) <input id="players" type="number" value="2" min="1" max="4"></label>
-    <label>Set minutes <input id="minutes" type="number" value="60" min="1" max="90"></label>
+    <label>Set <select id="preset">
+      <option value="warmup">Warm-Up Flow - 128 BPM, 30 min</option>
+      <option value="classic" selected>Classic Psy Night - 142 BPM, 60 min</option>
+      <option value="peak">Peak Hour - 145 BPM, 45 min</option>
+      <option value="marathon">Full Marathon - 140 BPM, 90 min</option>
+      <option value="chill">Chill Closer - 122 BPM, 20 min</option>
+      <option value="custom">Custom (below)</option>
+    </select></label>
+    <label>BPM <input id="bpm" type="number" value="142" min="100" max="160"></label>
+    <label>Set minutes <input id="minutes" type="number" value="60" min="1" max="120"></label>
     <button id="startBtn">START SET (Enter)</button>
     <button id="camBtn">CAMERA PREVIEW</button>
     <button id="poseBtn" title="Real pose tracking: MediaPipe Pose in your browser (frames stay on-device)">CAMERA POSE TRACKING</button>
