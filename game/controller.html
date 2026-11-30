@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DANCE Controller</title>
+<style>
+  body{margin:0;font-family:system-ui,sans-serif;background:#0d0a14;color:#f3eaff;padding:1rem}
+  h1{letter-spacing:.2em;color:#c084fc}
+  input,button{font-size:1.1rem;padding:.8rem;border-radius:.6rem;border:1px solid #3a2a55}
+  input{background:#1a1428;color:#fff;width:65%}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1rem}
+  .move{background:#241838;color:#fff;min-height:5.2rem;font-weight:700}
+  .move:active{background:#c084fc;color:#14101f}
+  #status{margin-top:1rem;color:#b3a6cc}
+</style>
+</head>
+<body>
+<h1>DANCE</h1>
+<p>Join the TV session, then tap your move each bar. Big buttons, no menus.</p>
+<div id="joinRow"><input id="name" placeholder="Your dancer name" maxlength="24"><button id="joinBtn">JOIN</button></div>
+<div class="grid" id="moves" style="display:none"></div>
+<div id="status">Not joined yet.</div>
+<script>
+let code = null;
+const MOVES = [['hands-up','Hands Up'],['t-left','Step Left'],['t-right','Step Right'],['cross','Cross Arms'],['jack','Jump Jack'],['kick','Kick Front']];
+const grid = document.getElementById('moves');
+for (const [id,label] of MOVES) {
+  const b = document.createElement('button');
+  b.className = 'move'; b.textContent = label;
+  b.onclick = async () => {
+    const r = await fetch('/api/controller/pose', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ code, moveId: id }) });
+    const out = await r.json();
+    document.getElementById('status').textContent = out.ok ? `Sent: ${label}` : ('Rejected: ' + out.reason);
+  };
+  grid.appendChild(b);
+}
+document.getElementById('joinBtn').onclick = async () => {
+  const name = document.getElementById('name').value;
+  const r = await fetch('/api/controller/join', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ name }) });
+  const out = await r.json();
+  if (!out.ok) { document.getElementById('status').textContent = 'Join failed: ' + out.reason; return; }
+  code = out.code;
+  document.getElementById('joinRow').style.display = 'none';
+  grid.style.display = 'grid';
+  document.getElementById('status').textContent = `Joined as ${out.name} (dancer ${out.slot + 1}). Dance!`;
+};
+</script>
+</body>
+</html>

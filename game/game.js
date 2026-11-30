@@ -91,6 +91,19 @@ addEventListener('keydown', e => {
   // because the adopted pose goes through the same pose-distance core.
   currentPoseByPlayer = currentPoseByPlayer.map(() => FULL(moveId));
 });
+// Phone controllers: poll the room the server hosts; a phone's latest tap
+// becomes that slot's pose (same canonical-pose path as mirror mode/camera).
+setInterval(async () => {
+  try {
+    const r = await fetch('/api/tv/state');
+    if (!r.ok) return;
+    const state = await r.json();
+    for (const p of state.players) {
+      if (p.moveId) currentPoseByPlayer[p.slot] = FULL(p.moveId);
+    }
+  } catch { /* server without controller API (static hosting): mirror/camera only */ }
+}, 400);
+
 $('startBtn').onclick = start;
 $('camBtn').onclick = async () => {
   try {
