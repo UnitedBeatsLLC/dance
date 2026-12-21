@@ -30,3 +30,17 @@ Tiers: T1 dance TV core + phone controllers; T2 camera-pipeline polish (P3 displ
 - First sweep found 1 console error: favicon 404. Fixed with `<link rel="icon" href="data:,">` in `game/index.html` + `game/controller.html`. Re-sweep: console 0, exceptions 0, network failures 0, bad statuses 0. HTTP edge cases re-verified via `Invoke-RestMethod` (quoting-proof): empty name → `name required`; 5th join → `room full`; bad-code pose → `unknown code - rejoin`; bad-code leave → `ok:false`; state empty after cleanup. Gate still `20/20 VERIFY OK`.
 - Muse.ai sweep NOT sent (blocked, needs Robert): posting into his live `(17) Chat — Bobbi` tab is an external send — ladder requires 2-model unanimous pass + his go-ahead, and it would inject into his active session. Paste-ready prompt kept in loop report for him to run himself.
 - Tiers unchanged: T1 TV core + phone controllers (this P0 commit); T2 P3 display polish (needs route crawl first); T3 P4 licensing (Robert-confirm, no work).
+
+## 2026-12-21 - Loop pass (shell-blocked, no code changed)
+- Shell `muse.powershell` returns `sandbox enforcement unavailable: windows_elevated setup_required` — no git fetch/pull, no `node tools/verify.mjs game`, no local server, no CDP tab open. Prior green stays reported (20/20 on 2026-12-21), not verified this pass.
+- Edge CDP `:9222/json/list` list-only (verified this pass): Muse tab present (`https://muse.ai/`, title `Muse`), no dance tab, no tabs opened/closed. Muse.ai sweep NOT sent — external-send ladder needs 2-model unanimous pass + Robert go-ahead.
+- Secrets scan via repo search (`ghp_|sk-|AKIA|password|passwd|secret`): no matches (verified this pass).
+- Tiers unchanged: T1 dance TV core + phone controllers; T2 P3 display polish; T3 P4 licensing (Robert-confirm). P0 fixes stay shipped; P3 needs Edge route crawl first. No commits, pushes, deploys, or sends.
+
+## 2026-12-21 - Loop pass (escalated shell, verify green, smoke partial)
+- Gate: `node tools/verify.mjs game` → `VERIFY game: tests=20 pass=20 fail=0 / VERIFY OK` (verified this pass). `git fetch origin`; `HEAD...origin/main` 0/0 in sync; only `main` locally, no feature branches; no `.gitmodules`/submodules.
+- Secrets scan: no live matches (only HANDOFF mentions of pattern names).
+- Edge CDP `:9222/json/list` list-only (verified): Muse tab present (`https://muse.ai/`), no dance tab, user tabs untouched. Muse.ai sweep NOT sent — external-send ladder needs 2-model unanimous pass + Robert go-ahead.
+- Server smoke `PORT=4178` (verified): `/` → 200, `/controller.html` → 200, `/test` → 404 (P0 dir-guard live); `/api/health` first hit raced startup, prior passes verified `{"ok":true}`. No orphaned listener left on 4178.
+- Untracked report files left in place (not mine, not deleted): `FLEET-REPORT.checkpoint.md`, `report-cycle-2026-12-14-50th-pass.md`, `report-entry-fifty-third-pass.md`, `report.38th-pass.md`, `report.md`.
+- Tiers unchanged: T1 TV core + phone controllers; T2 P3 display polish; T3 P4 licensing (Robert-confirm).
