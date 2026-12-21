@@ -20,6 +20,7 @@
 <div id="joinRow"><input id="name" placeholder="Your dancer name" maxlength="24"><button id="joinBtn">JOIN</button></div>
 <div class="grid" id="moves" style="display:none"></div>
 <div id="status">Not joined yet.</div>
+<button id="leaveBtn" style="display:none;margin-top:.7rem">LEAVE</button>
 <script>
 let code = null;
 const MOVES = [['hands-up','Hands Up'],['t-left','Step Left'],['t-right','Step Right'],['cross','Cross Arms'],['jack','Jump Jack'],['kick','Kick Front']];
@@ -42,7 +43,17 @@ document.getElementById('joinBtn').onclick = async () => {
   code = out.code;
   document.getElementById('joinRow').style.display = 'none';
   grid.style.display = 'grid';
+  document.getElementById('leaveBtn').style.display = 'block';
   document.getElementById('status').textContent = `Joined as ${out.name} (dancer ${out.slot + 1}). Dance!`;
+};
+document.getElementById('leaveBtn').onclick = async () => {
+  if (!code) return;
+  await fetch('/api/controller/leave', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ code }) });
+  code = null;
+  document.getElementById('joinRow').style.display = 'block';
+  grid.style.display = 'none';
+  document.getElementById('leaveBtn').style.display = 'none';
+  document.getElementById('status').textContent = 'Left. Rejoin to dance again.';
 };
 </script>
 </body>

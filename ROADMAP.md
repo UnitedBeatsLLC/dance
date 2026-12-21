@@ -17,3 +17,8 @@ Authority: `docs/DESIGN.md` (v0.5.0 shipped 2026-11-30). Shipped: v0.1.0 core, v
 - [ ] P4: licensing (Robert-confirm; no work started)
 
 No VISION.md/DEPLOY.md/CHANGELOG.md in repo; not inventing them here. Version string source stays `VERSION.md` + `game/package.json`.
+
+## Claims discipline (loop)
+- Reported (not verified this pass when shell down): prior 20/20 gate (2026-12-21), git sync, server smoke.
+- Verified only via live Edge audit tab: route crawl, console/network errors, write read-backs, signed-out human walk.
+- Proposed: P3/P4 scope notes stay observations until live crawl + Robert call. Muse.ai sweep needs 2-model unanimous pass + Robert go-ahead.

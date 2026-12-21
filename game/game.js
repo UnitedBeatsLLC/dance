@@ -11,6 +11,7 @@ const COLORS = ['#c084fc', '#4ade80', '#facc15', '#7dd3fc'];
 
 let routine = null, players = [], startAt = 0, audioCtx = null, playing = false;
 let currentPoseByPlayer = players.map(() => null);
+let phoneNames = []; // phone dancer name by TV slot, from /api/tv/state polls
 
 function drawStick(pose, cx, scale, color, label) {
   if (!pose) return;
@@ -39,8 +40,11 @@ function currentEntry() {
 function renderScores() {
   $('scores').innerHTML = players.map((p, i) => {
     const s = p.snapshot();
-    return `<div class="score" style="border-left:4px solid ${COLORS[i]}">${s.name}: <strong>${s.score}</strong> - combo ${s.combo} - ${Object.entries(s.counts).map(([k, v]) => `${k[0]}${v}`).join(' ')}</div>`;
+    const phone = phoneNames[i] ? ` (phone: ${phoneNames[i]})` : '';
+    return `<div class="score" style="border-left:4px solid ${COLORS[i]}">${s.name}${phone}: <strong>${s.score}</strong> - combo ${s.combo} - ${Object.entries(s.counts).map(([k, v]) => `${k[0]}${v}`).join(' ')}</div>`;
   }).join('');
+  const joined = phoneNames.filter(Boolean);
+  $('phones').textContent = joined.length ? `Phones: ${joined.join(', ')}` : 'Phones: none joined';
 }
 function frame() {
   if (!playing) return;
@@ -73,6 +77,7 @@ async function start() {
   const n = Math.min(4, Math.max(1, Number($('players').value)));
   players = Array.from({ length: n }, (_, i) => new PlayerTracker(`Dancer ${i + 1}`));
   currentPoseByPlayer = players.map(() => null);
+  phoneNames = players.map(() => null);
   if (typeof zoneAssigner !== 'undefined') zoneAssigner.reset();
   startAt = audioCtx.currentTime + 1;
   playing = true; frame();
@@ -102,6 +107,7 @@ setInterval(async () => {
     if (!r.ok) return;
     const state = await r.json();
     for (const p of state.players) {
+      if (p.slot < phoneNames.length) phoneNames[p.slot] = p.name;
       if (p.moveId) currentPoseByPlayer[p.slot] = FULL(p.moveId);
     }
   } catch { /* server without controller API (static hosting): mirror/camera only */ }
@@ -114,6 +120,12 @@ $('preset').onchange = e => {
 };
 
 $('startBtn').onclick = start;
+$('stopBtn').onclick = () => {
+  if (!playing || !routine) return; // truthful no-op when no set runs
+  for (const entry of routine.routine) for (const p of players) p.closeAll([entry]);
+  playing = false; // frame loop exits on next tick; scores stay final
+  renderScores();
+};
 $('camBtn').onclick = async () => {
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ video: true });

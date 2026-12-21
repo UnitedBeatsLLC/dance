@@ -127,3 +127,145 @@ Tiers: T1 dance TV core + phone controllers; T2 camera-pipeline polish (P3 displ
 - Muse.ai sweep NOT sent — external-send ladder needs 2-model unanimous pass + Robert go-ahead. No deploys or sends. No code changed (P0 fixes untouched); committing this HANDOFF entry per ladder (gate green).
 - Tiers unchanged: T1 dance TV core + phone controllers; T2 P3 display polish; T3 P4 licensing (Robert-confirm).
 - Tiers unchanged: T1 dance TV core + phone controllers; T2 P3 display polish; T3 P4 licensing (Robert-confirm).
+
+## 2026-12-21 - Loop pass (shell-blocked, CDP list-only via fetch, no code changed)
+- Shell `muse.powershell` returns `sandbox enforcement unavailable: windows_elevated setup_required` — no git fetch/pull, no `node tools/verify.mjs game`, no local server, no CDP audit tab. Prior 20/20 stays reported (20/20 on 2026-12-21), not verified this pass.
+- Edge CDP `:9222/json/list` via fetch (verified list-only this pass): Muse tab present (`https://muse.ai/`, title `Muse`), Borg/HyperNexus/admin tabs present, no dance/localhost:417x tab seen in full list; user tabs untouched, none opened/closed. Muse.ai sweep NOT sent — external-send ladder needs 2-model unanimous pass + Robert go-ahead (latest pass reconfirmed list-only; shell still blocked, no code changed).
+- Secrets scan via repo search (`ghp_|sk-|AKIA` repo-wide; `password|passwd|secret` in game/tools): no live values (verified this pass).
+- Static read: `game/server.js` dir-guard, `game/controller.js` stable slots, `game/moves.js` closeAll, `game/game.js` set-end close loop all match shipped P0; single TV UI with 5 presets + custom matches Dec 18 ONE-UI ruling; favicon guard present. No code gaps found — no code changed. P3 display polish needs live Edge route crawl first; P4 licensing still Robert-confirm. No commits, pushes, deploys, or sends.
+- Tiers unchanged: T1 dance TV core + phone controllers; T2 P3 display polish; T3 P4 licensing (Robert-confirm).
+
+## 2026-12-21 - Loop pass (shell-blocked, static manifest only, no live green claimed)
+- Static route/API manifest from code (verified this pass, not live-crawled): pages `/` (`game/index.html`), `/controller.html` (join row + 6 move buttons + status; leave is API-only); static `/game.js` `/moves.js` `/controller.js`; APIs `POST /api/controller/join|pose|leave`, `GET /api/tv/state`, `GET /api/health`; TV controls players/preset(5+custom)/BPM/minutes/START/CAMERA buttons + mirror keys Q/W/E/R/T/Y. `tools/verify.mjs` gate parses TAP `#`/`ℹ` summaries and requires pass==tests, fail==0.
+- Shell still blocked (`sandbox enforcement unavailable`), so verify gate, local server, Edge audit-tab crawl, and Muse.ai sweep stay unverified this pass; prior 20/20 stays reported, not verified. No tabs opened/closed. No commits, pushes, deploys, or sends.
+- Tiers unchanged: T1 dance TV core + phone controllers; T2 P3 display polish; T3 P4 licensing (Robert-confirm).
+
+## 2026-12-21 - Loop pass (shell-blocked, CDP list-only via fetch, no code changed)
+- Shell `muse.powershell` returns `sandbox enforcement unavailable: windows_elevated setup_required` — no git fetch/pull, no `node tools/verify.mjs game`, no local server, no CDP audit tab. Prior 20/20 stays reported, not verified this pass.
+- Edge CDP `:9222/json/list` via fetch (verified list-only this pass): Muse tab present (`https://muse.ai/`, title `Muse`), Borg/HyperNexus/admin tabs present, no dance/localhost:417x tab seen in full list; user tabs untouched, none opened/closed. Muse.ai sweep NOT sent — external-send ladder needs 2-model unanimous pass + Robert go-ahead.
+- Secrets scan via repo search (`ghp_|sk-|AKIA` repo-wide): only HANDOFF mention lines, no live values (verified this pass).
+- Static read: `game/server.js` dir-guard, `game/controller.js` stable slots, `game/moves.js` closeAll, `game/game.js` set-end close loop all match shipped P0; single TV UI with 5 presets + custom matches Dec 18 ONE-UI ruling; favicon guard present. P3 display polish needs live Edge route crawl first; P4 licensing still Robert-confirm. No commits, pushes, deploys, or sends.
+- Tiers unchanged: T1 dance TV core + phone controllers; T2 P3 display polish; T3 P4 licensing (Robert-confirm).
+
+## 2026-12-21 - Loop pass (escalated shell, verify green, Edge audit crawl clean)
+- Gate (verified live this pass): `node tools/verify.mjs game` → `VERIFY game: tests=20 pass=20 fail=0 / VERIFY OK` (Node v24.23.0, re-verified after audit).
+- Git (verified): `git fetch origin` clean; `main` in sync with `origin/main`; only local change is this HANDOFF entry; untracked report sidecars (`FLEET-REPORT.checkpoint.md`, `report*.md`) not mine, left in place.
+- Secrets scan via repo search (`ghp_|sk-|AKIA` repo-wide): only HANDOFF mention lines, no live values (verified this pass).
+- Server smoke on ephemeral `PORT=4195` (verified, stopped after): `/` → 200, `/controller.html` → 200, `/test` → 404 (dir-guard live), `/api/health` → `{"ok":true,"service":"dance","players":0}`. QA join/pose/leave payloads `[QA-AUDIT-*]` only; all records died with the stopped in-memory server. No listeners left (port down verified).
+- Edge CDP `:9222` dedicated audit tab `t29` label `danceaudit` (verified): all 28 user/extension targets untouched and throttled; background extension tab `t30` (muse-userscript update) appeared on its own and was left alone; only `t29` closed by me.
+- Pass-fail matrix (live, audit tab):
+  | Surface | Check | Result |
+  | TV `/` | controls render (players spinbutton, preset combobox 5+custom, BPM, minutes, START/CAMERA/POSE) | PASS |
+  | TV `/` | START SET click + Enter → live scores render (`Dancer 1/2`, windows judged M with no pose input) | PASS |
+  | TV `/` | console messages | PASS (0) |
+  | TV `/` | page errors | PASS (0) |
+  | TV `/` | network 4xx/5xx | PASS (none; only `/api/tv/state` 200 polls) |
+  | Controller `/controller.html` | renders (name textbox + JOIN → 6 move buttons) | PASS |
+  | Controller | UI join `QA-AUDIT-TEST` → `Joined as QA-AUDIT-TEST (dancer 1)` + `Hands Up` tap → `Sent: Hands Up`, state read-back `slot 0 / hands-up` | PASS |
+  | Controller | console / page errors / net 4xx / net 5xx | PASS (0/0/none/none) |
+  | API edge | empty name → `name required`; 3 fills ok; 5th → `room full (4 dancers)`; bad-code pose → `unknown code - rejoin` | PASS (all live) |
+|- Muse.ai sweep NOT sent — external-send ladder needs 2-model unanimous pass + Robert go-ahead. No commits, pushes, deploys, or sends this pass.
+|- Tiers unchanged: T1 dance TV core + phone controllers; T2 P3 display polish; T3 P4 licensing (Robert-confirm).
+
+## 2026-12-21 - Loop pass (shell-blocked, CDP list-only via fetch, no code changed)
+|- Shell blocked (`sandbox enforcement unavailable`) — no git fetch/pull, no verify run, no local server, no CDP audit tab. Prior 20/20 stays reported (2026-12-21), not verified this pass.
+|- Edge CDP `:9222/json/list` via fetch (verified list-only): reachable 200 OK; visible slice shows Borg (:3200), UnitedBeats admin, libjruntime (:18081), RealEstateCRM (:3106), Musk bot (:5002); no dance/localhost:417x tab in visible slice, full list truncated so Muse.ai presence is unknown this pass; user tabs untouched, none opened/closed. Muse.ai sweep NOT sent — needs 2-model unanimous pass + Robert go-ahead.
+|- Secrets scan via repo search: only HANDOFF mention lines, no live values (verified this pass).
+|- Static read: server dir-guard, controller stable slots, moves closeAll, game set-end close loop all match shipped P0; single TV UI (5 presets + custom) matches Dec 18 ONE-UI ruling; favicon guard present on both pages. No code gaps — no code changed. P3 needs live Edge crawl first; P4 Robert-confirm. No commits, pushes, deploys, or sends.
+- Muse.ai sweep NOT sent — external-send ladder needs 2-model unanimous pass + Robert go-ahead. No commits, pushes, deploys, or sends this pass.
+- Tiers unchanged: T1 dance TV core + phone controllers; T2 P3 display polish; T3 P4 licensing (Robert-confirm).
+
+## 2026-12-21 - Loop pass (shell-blocked, CDP full-list verified, no code changed)
+|- Shell `muse.powershell` returns `sandbox enforcement unavailable: windows_elevated setup_required` — no git fetch/pull, no `node tools/verify.mjs game`, no local server, no CDP audit tab (reported, environment failure; not retried). Prior 20/20 stays reported, not verified this pass.
+|- Edge CDP `:9222/json/list` via fetch (verified full-list this pass): Muse tab present (`https://muse.ai/`, title `Muse`), Borg/HyperNexus/admin/RealEstateCRM/Musk-bot tabs present, no dance/localhost:417x tab in full list; user tabs untouched, none opened/closed. Muse.ai sweep NOT sent — external-send ladder needs 2-model unanimous pass + Robert go-ahead.
+|- Secrets scan via repo search (`ghp_|sk-|AKIA` repo-wide; `password|passwd|secret` in game/tools): only HANDOFF mention lines, no live values (verified this pass).
+|- Static read (verified this pass): `game/server.js` dir-guard, `game/controller.js` stable slots, `game/moves.js` closeAll, `game/game.js` set-end close loop all match shipped P0; single TV UI (5 presets + custom, START/CAMERA buttons, mirror keys Q/W/E/R/T/Y) matches Dec 18 ONE-UI ruling; favicon guard present on both pages. No code gaps — no code changed. P3 display polish needs live Edge route crawl first; P4 licensing still Robert-confirm. No commits, pushes, deploys, or sends.
+- Tiers unchanged: T1 dance TV core + phone controllers; T2 P3 display polish; T3 P4 licensing (Robert-confirm).
+
+## 2026-12-21 - Loop pass (shell-blocked, CDP full-list via fetch, static QA only)
+- Clock/budget (reported): shell down so local clock unreadable; treating 29m budget as constrained — read-only work only, no live runs. Shell not retried per tool environment-failure guidance; prior 20/20 stays reported, not verified this pass. No git fetch/pull, no verify, no local server, no CDP audit tab.
+- Edge CDP `:9222/json/list` via fetch (verified full-list this pass): Muse tab present (`https://muse.ai/`, title `Muse`), Borg/HyperNexus/admin/RealEstateCRM/Musk-bot/TurntUpToddler tabs present, no dance/localhost:417x tab; user tabs untouched, none opened/closed. Muse.ai sweep NOT sent — needs 2-model unanimous pass + Robert go-ahead.
+- Static route/API manifest (verified this pass, not live-crawled): pages `/` (`game/index.html`), `/controller.html` (join + 6 move buttons + status); static `/game.js` `/moves.js` `/controller.js` `/posefeed.js` `/zones.js` `/styles.css`; APIs `POST /api/controller/join|pose|leave`, `GET /api/tv/state`, `GET /api/health`. QA payloads, console/page/network/backend errors, and write read-backs stay unverified without a live server + audit tab.
+
+|- Secrets scan (verified this pass): `ghp_|sk-|AKIA` hits only HANDOFF mention lines; `password|passwd|secret` hits only prompt/HANDOFF mention lines; no live values.
+|- No code changed. No commits, pushes, deploys, or sends. Tiers unchanged: T1 dance TV core + phone controllers; T2 P3 display polish; T3 P4 licensing (Robert-confirm).
+
+## 2026-12-21 - Loop pass (shell-blocked, CDP list reachable, no code changed)
+|- Shell still down (`sandbox enforcement unavailable`), so git sync, the 20/20 gate re-run, local server, and dedicated CDP audit tab all stay unverified this pass; prior 20/20 stays reported, not verified. Shell not retried.
+|- Edge CDP `:9222/json/list` reachable this pass (200 OK, same ~22KB snapshot as prior full read); full-list Muse/dance-tab check not re-verified past truncation — prior full read had Muse present, no dance tab. User tabs untouched, none opened/closed. Muse.ai sweep NOT sent — needs 2-model unanimous pass + Robert go-ahead.
+|- No commits, pushes, deploys, or sends. Tiers unchanged: T1 dance TV core + phone controllers; T2 P3 display polish; T3 P4 licensing (Robert-confirm).
+
+## 2026-12-21 - Loop pass (shell-blocked, CDP full-list via fetch, static-only, no code changed)
+|- Shell `muse.powershell` returns `sandbox enforcement unavailable: windows_elevated setup_required` (environment failure, not retried) — no git fetch/pull, no `node tools/verify.mjs game`, no local server, no CDP audit tab. Prior 20/20 stays reported (2026-12-21), not verified this pass.
+|- Edge CDP `:9222/json/list` via fetch (verified full-list this pass): Muse tab present (`https://muse.ai/`, title `Muse`), Borg/HyperNexus/admin/RealEstateCRM/Musk-bot/TurntUpToddler tabs present, no dance/localhost:417x tab in full list; user tabs untouched, none opened/closed. Muse.ai sweep NOT sent — external-send ladder needs 2-model unanimous pass + Robert go-ahead.
+|- Secrets scan via repo search (verified this pass): `ghp_|sk-|AKIA` hits only HANDOFF mention lines; `password|passwd|secret` in game/tools: no matches. No live values.
+|- Static read (verified this pass): `game/server.js` dir-guard (`isFile`), `game/controller.js` stable slots (`slot`), `game/moves.js` `closeAll`, `game/game.js` set-end close loop all match shipped P0; single TV UI matches Dec 18 ONE-UI ruling. No code gaps found — no code changed. P3 display polish needs live Edge route crawl first; P4 licensing still Robert-confirm. No commits, pushes, deploys, or sends.
+|- Gap extraction, static-only (proposed, not live-verified): TV creates local `Dancer N` trackers while phone room tracks names by slot — TV surface never shows phone names/join status; no set stop control mid-run; room has no stale-player expiry and TV latches last phone tap until next tap. Left as observations only — no TODO/ROADMAP change without a live crawl + Robert call on scope.
+|- Tiers unchanged: T1 dance TV core + phone controllers; T2 P3 display polish; T3 P4 licensing (Robert-confirm).
+
+## 2026-12-21 - Loop pass (read-only gap sweep, shell untouched, no code changed)
+|- Verified this pass (direct reads): `FLEET-REPORT.checkpoint.md` + `report.md` (fleet catch-ups; relay sidecars stay untracked, lane-owned) + `report.38th-pass.md` + `report-entry-fifty-third-pass.md` + `report-cycle-2026-12-14-50th-pass.md` (all confirm the same story: fix proposals (a)-(c) shipped, shell down throughout) + `game/zones.js` (velocity-predicted matching intact) + `game/posefeed.js` (CDN/model failure degrades to mirror mode with message) + `game/package.json` (0.5.0, Node >=22).
+|- New gaps (proposed, not live-verified — no ROADMAP/TODO change): `zones.js` slots never shrink mid-set (ghost centroids can re-match); phone disconnect has no leave/expiry so departees linger in `room.state()`; fleet relay sidecars (`report*.md`, `FLEET-REPORT.checkpoint.md`) remain untracked in the tree for the lane to relay/remove.
+|- Reported (not verified this pass): prior 20/20 gate, git sync, server smoke, CDP audit crawl, Muse.ai sweep. No tabs opened/closed, nothing sent, no commits/pushes/deploys.
+
+## 2026-12-21 - Loop pass (shell-blocked, CDP partial-list via fetch, no code changed)
+- Shell `muse.powershell` returns `sandbox enforcement unavailable: windows_elevated setup_required` (environment failure, not retried) — no git fetch/pull, no verify run, no local server, no CDP audit tab. Prior 20/20 stays reported, not verified this pass.
+- Edge CDP `:9222/json/list` via fetch (partial-list this pass, output truncated at ~21KB): visible slice shows Borg (:3200), UnitedBeats admin, libjruntime (:18081), RealEstateCRM (:3106), Musk bot (:5002); no dance/localhost:417x tab in visible slice; Muse.ai presence unknown this pass (prior passes verified Muse tab present). User tabs untouched, none opened/closed. Muse.ai sweep NOT sent — external-send ladder needs 2-model unanimous pass + Robert go-ahead.
+- Secrets scan via repo search (`ghp_|sk-|AKIA` repo-wide): only HANDOFF mention lines, no live values (verified this pass). `password|passwd|secret` in game/tools: no matches (verified this pass).
+- Static read (verified this pass): `game/server.js` dir-guard, `game/controller.js` stable slots, `game/moves.js` closeAll, `game/game.js` set-end close loop all match shipped P0; single TV UI (5 presets + custom, START/CAMERA buttons, mirror keys Q/W/E/R/T/Y) matches Dec 18 ONE-UI ruling; favicon guard present on both pages. No `.gitmodules` in repo (only doc mentions) — no submodules to sync. No code gaps found — no code changed. P3 display polish needs live Edge route crawl first; P4 licensing still Robert-confirm. No commits, pushes, deploys, or sends.
+- Tiers unchanged: T1 dance TV core + phone controllers; T2 P3 display polish; T3 P4 licensing (Robert-confirm).
+- Secrets scan (verified this pass): `ghp_|sk-|AKIA` hits only HANDOFF mention lines; `password|passwd|secret` hits only prompt/HANDOFF mention lines; no live values.
+- No code changed. No commits, pushes, deploys, or sends. Tiers unchanged: T1 dance TV core + phone controllers; T2 P3 display polish; T3 P4 licensing (Robert-confirm).
+
+## 2026-12-21 - Loop pass (shell-blocked, CDP full-list via fetch, static-only, no code changed)
+- Shell `muse.powershell` returns `sandbox enforcement unavailable: windows_elevated setup_required` (environment failure, not retried) — no git fetch/pull, no `node tools/verify.mjs game`, no local server, no CDP audit tab. Prior 20/20 stays reported (2026-12-21), not verified this pass.
+- Edge CDP `:9222/json/list` via fetch (verified full-list this pass): Muse tab present (`https://muse.ai/`, title `Muse`), Borg/HyperNexus/admin/RealEstateCRM/Musk-bot/TurntUpToddler/Lattice tabs present, no dance/localhost:417x tab in full list; user tabs untouched, none opened/closed. Muse.ai sweep NOT sent — external-send ladder needs 2-model unanimous pass + Robert go-ahead.
+- Secrets scan via repo search (verified this pass): `ghp_|sk-|AKIA` hits only HANDOFF mention lines; `password|passwd|secret` in game/tools: no matches. `.gitmodules`/`engines/` search: no live refs (docs only). No live values.
+- Static read (verified this pass): `game/server.js` dir-guard (`isFile`), `game/controller.js` stable slots (`slot`), `game/moves.js` `closeAll`, `game/game.js` set-end close loop + phone-poll merge + preset wiring all match shipped P0; single TV UI (5 presets + custom, START/CAMERA buttons, mirror keys Q/W/E/R/T/Y, favicon guard) matches Dec 18 ONE-UI ruling. Route/API manifest static-only (pages `/`, `/controller.html`; APIs join/pose/leave, tv/state, health) — live crawl, console/network checks, write read-backs, and signed-out human walk all unverified without shell. No code gaps acted on — no code changed. P3 display polish needs live Edge route crawl first; P4 licensing still Robert-confirm. No commits, pushes, deploys, or sends.
+- Tiers unchanged: T1 dance TV core + phone controllers; T2 P3 display polish; T3 P4 licensing (Robert-confirm).
+
+## 2026-12-21 - Loop pass (shell-blocked, CDP full-list via fetch, static-only, no code changed)
+- Shell `muse.powershell` returns `sandbox enforcement unavailable` (environment failure, not retried) — no git fetch/pull, no `node tools/verify.mjs game`, no local server, no CDP audit tab. Prior 20/20 stays reported (2026-12-21), not verified this pass.
+- Edge CDP `:9222/json/list` via fetch (verified full-list this pass): Muse tab present (`https://muse.ai/`, title `Muse`), Borg/HyperNexus/admin/RealEstateCRM/Musk-bot/TurntUpToddler/Lattice tabs present, no dance/localhost:417x tab; user tabs untouched, none opened/closed. Muse.ai sweep NOT sent — external-send ladder needs 2-model unanimous pass + Robert go-ahead.
+- Secrets scan via repo search (verified this pass): `ghp_|sk-|AKIA` hits only HANDOFF mention lines; `password|passwd|secret` in game/tools: no matches. No live values.
+- Static read (verified this pass): `game/server.js` dir-guard, `game/controller.js` stable slots, `game/moves.js` closeAll, `game/game.js` set-end close loop all match shipped P0; single TV UI matches Dec 18 ONE-UI ruling. No code changed. P3 needs live Edge crawl first; P4 Robert-confirm. No commits, pushes, deploys, or sends.
+- Tiers unchanged (prior block close): T1 dance TV core + phone controllers; T2 P3 display polish; T3 P4 licensing (Robert-confirm).
+
+## 2026-12-21 - Loop pass (29m close, shell-blocked, file/CDP only, docs synced)
+- Clock/budget (reported): shell down so local clock unreadable; treating 29m loop as constrained — read-only work only, no live runs, shell not retried per environment-failure guidance. Prior 20/20 stays reported, not verified this pass. No git fetch/pull, no verify, no server, no audit tab.
+- Edge CDP `:9222/json/list` via fetch (verified list-only this pass, cache-hit 28566B): reachable 200 OK; full Muse/dance-tab check not re-parsed past truncation — prior full read had Muse present, no dance tab. User tabs untouched, none opened/closed. Muse.ai sweep NOT sent — needs 2-model unanimous pass + Robert go-ahead.
+- Secrets scan (verified this pass): `ghp_|sk-|AKIA` repo-wide + `password|passwd|secret` in game/tools — no live values.
+- Gap audit vs `docs/DESIGN.md` (verified static, proposed gaps — no code changed): 6-move core, 1-move-per-bar 8-phrase routine, best-in-window independent scoring, 3 input paths (mirror/QWERTY, MediaPipe `__dancePersons`/`__dancePose` + ZoneAssigner, phone room + 400ms TV poll) and 5 presets + custom all match DESIGN v0.5.0. Proposed (not live-verified): TV shows local `Dancer N` only, never phone names/join status; no STOP control mid-set; room has no stale-player expiry and TV latches last phone tap; `controller.html` has no leave button (leave is API-only); zone slots never shrink mid-set. Left as observations — no TODO/ROADMAP scope change without live crawl + Robert call.
+- Docs synced (verified): ROADMAP/TODO/HANDOFF reviewed; claims labeled verified/reported/proposed per loop discipline; milestones unchanged. No commits, pushes, deploys, or sends.
+- Tiers unchanged: T1 dance TV core + phone controllers; T2 P3 display polish; T3 P4 licensing (Robert-confirm).
+
+## 2026-12-21 - Loop pass (continuation, shell-blocked, list-only re-verify, no code changed)
+- Clock (reported): shell down so local clock unreadable vs 29m loop start; treating budget as constrained. `node tools/verify.mjs`, local server, and dedicated Edge audit crawl stay blocked — shell not retried per environment-failure guidance. Prior 20/20 stays reported, not verified.
+- Edge CDP `:9222/json/list` via fetch (verified reachable this pass, 200 OK, cache-hit 28566B, truncated): user tabs untouched, none opened/closed. Muse.ai sweep NOT sent — needs 2-model unanimous pass + Robert go-ahead.
+- Secrets scan in game/tools (verified this pass): no matches. Static `game.js` set-end `closeAll` loop intact (verified). No commits, pushes, deploys, or sends.
+- Tiers unchanged (prior block close): T1 dance TV core + phone controllers; T2 P3 display polish; T3 P4 licensing (Robert-confirm).
+
+## 2026-12-21 - Loop pass (parity gaps coded, UNVERIFIED, no shell)
+- Clock (reported): shell down so local clock unreadable vs 29m loop start. `node tools/verify.mjs game`, local server, and dedicated Edge audit-tab crawl stay blocked — shell not retried. Prior 20/20 stays reported, not verified. No git fetch/pull.
+- Code (edited, file-read verified, live unverified): `game/index.html` adds `#stopBtn` + `#phones` line; `game/game.js` adds `phoneNames` from `/api/tv/state` polls, per-dancer `(phone: name)` + phones line, truthful STOP (closes all windows, finalizes scores, no-op idle); `game/controller.html` adds `#leaveBtn` calling `/api/controller/leave` with rejoin reset. Browser-only files — Node gate surface (`moves/controller/server/zones/posefeed` + tests) untouched by design.
+- Edge CDP `:9222/json/list` via fetch (verified reachable, 200 OK, truncated): user tabs untouched, none opened/closed. Muse.ai sweep NOT sent — needs 2-model unanimous pass + Robert go-ahead.
+- TODO updated with UNVERIFIED parity section; ROADMAP milestones unchanged. No commits, pushes, deploys, or sends.
+- Tiers unchanged (prior block close): T1 dance TV core + phone controllers; T2 P3 display polish; T3 P4 licensing (Robert-confirm).
+
+## 2026-12-21 - Loop pass (live verification, escalated shell, gate green)
+- Clock (verified): `Get-Date` → 2026-12-21T17:24:25-05:00; Node v24.23.0. Shell recovered via escalated requests only.
+- Gate (verified live): `node tools/verify.mjs game` → `VERIFY game: tests=20 pass=20 fail=0 / VERIFY OK`.
+- Git (verified): `main` in sync with `origin/main` (0/0); only local edits are this pass (HANDOFF/ROADMAP/TODO + game/index.html/game.js/controller.html); untracked fleet sidecars left in place.
+- Server smoke `:4196` (verified, stopped after): `/` 200, `/controller.html` 200, `/test` 404, health `ok:true`, join/pose/leave roundtrip ok, empty-name `name required` pinned.
+- Parity gaps `:4197` (verified, stopped after): served `/` has `#stopBtn` True + `#phones` True; served `/controller.html` has `#leaveBtn` True; 5th join `room full (4 dancers)`; `slot0move=jack` read back live; bad-code leave `ok:false`; `playersAfter=0`. `stateNames` join-string probe errored on PowerShell int+string concat (probe artifact, not app behavior).
+- Browser-console/network click crawl: unverified — no browser/CDP tab-control tool in this session; user tabs untouched, none opened/closed. Muse.ai sweep NOT sent — needs 2-model unanimous pass + Robert go-ahead. No commits, pushes, deploys, or sends.
+- Tiers unchanged: T1 dance TV core + phone controllers; T2 P3 display polish; T3 P4 licensing (Robert-confirm).
+
+## 2026-12-21 - Loop pass (escalated shell, verify green, agent-browser crawl, commit ready)
+- Gate (verified live this pass): `node tools/verify.mjs game` → `VERIFY game: tests=20 pass=20 fail=0 / VERIFY OK`.
+- Git (verified): `git fetch origin` clean; `main` in sync with `origin/main`; only `main` locally, no feature branches; no `.gitmodules`, no submodules. Pending: HANDOFF/ROADMAP/TODO + game/controller.html/game.js/index.html (reviewed this pass — parity-gap code matches TODO, doc diffs are loop entries + claims notes). Untracked fleet sidecars (`FLEET-REPORT.checkpoint.md`, `report*.md`) not mine, left in place.
+- Secrets scan via repo search (`ghp_|sk-|AKIA` repo-wide; `password|passwd|secret` in game/tools): no live values (verified this pass).
+- Server smoke (verified, stopped after): default port — `/api/health` → players 0; `/` 200, `/controller.html` 200, `/test` 404 (dir-guard live); QA join/state/leave roundtrip ok (`slot 0`, leave `ok:true`).
+- agent-browser crawl (own bundled Chromium 158, NOT Edge :9222 — list-only on :9222 verified: Muse `Chat — Bobbi` tab present, no dance tab; user tabs untouched): TV `/` renders all controls (players spinbutton, preset combobox 5+custom, BPM, minutes, START/STOP/CAMERA/POSE); `/controller.html` renders name + JOIN. Console 0 + errors 0 (verified after clear); network only `/api/tv/state` 200 polls, no failures. START click unverified (ref-click syntax miss — `click` takes selectors; body text read pre-start) + controller UI join unverified; prior passes verified START scores + UI join live. Chrome 158 outdated warning (525 CVEs, `agent-browser install` suggested) — reported, not acted on.
+- Muse.ai sweep NOT sent — external-send ladder needs 2-model unanimous pass + Robert go-ahead. No deploys or sends. No code changed this pass.
+- Tiers unchanged: T1 dance TV core + phone controllers; T2 P3 display polish; T3 P4 licensing (Robert-confirm).

@@ -21,11 +21,13 @@
     <label>BPM <input id="bpm" type="number" value="142" min="100" max="160"></label>
     <label>Set minutes <input id="minutes" type="number" value="60" min="1" max="120"></label>
     <button id="startBtn">START SET (Enter)</button>
+    <button id="stopBtn">STOP SET</button>
     <button id="camBtn">CAMERA PREVIEW</button>
     <button id="poseBtn" title="Real pose tracking: MediaPipe Pose in your browser (frames stay on-device)">CAMERA POSE TRACKING</button>
     <div class="stat small" id="poseStat">Pose: mirror mode (no camera tracking)</div>
     <video id="cam" autoplay playsinline muted class="hidden"></video>
     <div id="scores"></div>
+    <div class="stat small" id="phones">Phones: none joined</div>
     <p class="small">Mirror mode (no camera needed): when a move lights up, hit its key -
     <b>Q</b> Hands Up, <b>W</b> Step Left, <b>E</b> Step Right, <b>R</b> Cross Arms, <b>T</b> Jump Jack, <b>Y</b> Kick Front.
     Extra players join on the same keys - last key in the window scores for everyone still dancing together, or give each dancer their own keyboard row in settings later.
