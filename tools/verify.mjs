@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 const testDir = process.argv[2] || 'game';
 const r = spawnSync('npm', ['test'], { cwd: testDir, encoding: 'utf8', shell: true });
 const out = (r.stdout || '') + (r.stderr || '');
-const m = out.match(/# tests (\d+)[\s\S]*?# pass (\d+)[\s\S]*?# fail (\d+)/);
+const m = out.match(/[#\u2139] tests (\d+)[\s\S]*?[#\u2139] pass (\d+)[\s\S]*?[#\u2139] fail (\d+)/);
 if (!m) {
   console.error(out.slice(-2000));
   console.error('VERIFY: could not parse TAP summary - treating as failure');

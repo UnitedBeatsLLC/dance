@@ -26,6 +26,11 @@ test('controller HTTP flow: join -> pose -> tv state -> leave', async () => {
   assert.equal((await call('/api/tv/state')).players.length, 0);
 });
 
+test('directory URL returns 404, not 500', async () => {
+  const r = await fetch(base + '/test');
+  assert.equal(r.status, 404);
+});
+
 test('health + static controller page serve', async () => {
   assert.equal((await call('/api/health')).ok, true);
   const r = await fetch(base + '/controller.html');

@@ -1,6 +1,6 @@
 {
   "name": "dance-game",
-  "version": "0.1.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "description": "DANCE: Kinect-inspired Just Dance / Dance Evolution style TV multiplayer over psytrance sets only.",

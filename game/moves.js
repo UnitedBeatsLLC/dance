@@ -104,4 +104,14 @@ export class PlayerTracker {
   snapshot() {
     return { name: this.name, score: this.score, combo: this.combo, maxCombo: this.maxCombo, counts: { ...this.counts } };
   }
+  // Close every window in the routine (idempotent): use at set end so the
+  // final move is judged even though no later entry ever becomes current.
+  closeAll(routineEntries) {
+    const out = [];
+    for (const e of routineEntries || []) {
+      const g = this.closeWindow(e);
+      if (g) out.push(g);
+    }
+    return out;
+  }
 }

@@ -35,6 +35,21 @@ test('presets: all valid psytrance sets, fallback is Classic Psy Night', () => {
   assert.equal(presetById('peak').bpm, 145);
 });
 
+test('set end judges the final move: closeAll sums counts to routine length', () => {
+  const r = generateRoutine({ bpm: 142, minutes: 1, seed: 5 });
+  const p = new PlayerTracker('Ana');
+  for (const entry of r.routine) {
+    p.feed(entry, moveById(entry.moveId).pose);
+    const prev = r.routine[entry.index - 1];
+    if (prev) p.closeWindow(prev);
+  }
+  const judgedBefore = Object.values(p.snapshot().counts).reduce((a, b) => a + b, 0);
+  assert.equal(judgedBefore, r.routine.length - 1);
+  p.closeAll(r.routine);
+  const snap = p.snapshot();
+  assert.equal(Object.values(snap.counts).reduce((a, b) => a + b, 0), r.routine.length);
+});
+
 test('multiplayer: trackers on the same routine score independently', () => {
   const r = generateRoutine({ bpm: 142, minutes: 1, seed: 5 });
   const entry = r.routine[0];

@@ -2,7 +2,7 @@
 // TV polls /api/tv/state; phones join and tap moves via /api/controller/*.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ControllerRoom } from './controller.js';
@@ -32,6 +32,11 @@ const server = createServer(async (req, res) => {
     const rel = url.pathname === '/' ? 'index.html' : url.pathname.replace(/^\//, '');
     const file = normalize(join(ROOT, rel));
     if (!file.startsWith(ROOT) || !existsSync(file)) { res.writeHead(404); return res.end('not found'); }
+    try {
+      if (!statSync(file).isFile()) { res.writeHead(404); return res.end('not found'); }
+    } catch {
+      res.writeHead(404); return res.end('not found');
+    }
     res.writeHead(200, { 'content-type': MIME[extname(file)] || 'application/octet-stream' });
     return res.end(await readFile(file));
   } catch (err) {

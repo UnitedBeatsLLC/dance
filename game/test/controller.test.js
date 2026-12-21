@@ -24,6 +24,18 @@ test('submit validates code and move; state reflects latest per slot', () => {
   assert.ok(s.moves.includes('hands-up'));
 });
 
+test('mid-set leave keeps remaining slots stable; rejoin reuses freed slot', () => {
+  const room = new ControllerRoom();
+  const a = room.join('Ana'); const b = room.join('Bo');
+  assert.equal(a.slot, 0); assert.equal(b.slot, 1);
+  assert.equal(room.leave(a.code), true);
+  assert.deepEqual(room.state().players.map(p => p.slot), [1]);
+  const c = room.join('Cy');
+  assert.equal(c.slot, 0);
+  assert.deepEqual(room.state().players.map(p => p.slot).sort(), [0, 1]);
+  assert.equal(room.submit(b.code, 'jack').slot, 1);
+});
+
 test('leave frees the slot; remaining dancers keep working', () => {
   const room = new ControllerRoom();
   const a = room.join('Ana'); room.join('Bo');

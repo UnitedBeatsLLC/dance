@@ -16,9 +16,11 @@ export class ControllerRoom {
     const clean = String(name || '').trim().slice(0, 24);
     if (!clean) return { ok: false, reason: 'name required' };
     if (this.players.length >= MAX_CONTROLLERS) return { ok: false, reason: 'room full (4 dancers)' };
+    const used = new Set(this.players.map(p => p.slot));
+    let slot = 0;
+    while (used.has(slot)) slot++;
     const code = `D${++this.seq}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
-    const slot = this.players.length;
-    this.players.push({ code, name: clean, moveId: null, updatedAt: null });
+    this.players.push({ code, name: clean, moveId: null, updatedAt: null, slot });
     return { ok: true, code, slot, name: clean };
   }
   leave(code) {
@@ -35,12 +37,12 @@ export class ControllerRoom {
     if (!moveById(moveId)) return { ok: false, reason: `unknown move: ${moveId}` };
     p.moveId = moveId;
     p.updatedAt = new Date().toISOString();
-    return { ok: true, slot: this.players.indexOf(p), moveId };
+    return { ok: true, slot: p.slot, moveId };
   }
   // TV-side view: current move per slot (null = dancer hasn't tapped yet).
   state() {
     return {
-      players: this.players.map((p, slot) => ({ slot, name: p.name, moveId: p.moveId, updatedAt: p.updatedAt })),
+      players: this.players.map(p => ({ slot: p.slot, name: p.name, moveId: p.moveId, updatedAt: p.updatedAt })),
       moves: MOVES.map(m => m.id),
     };
   }

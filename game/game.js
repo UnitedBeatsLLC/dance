@@ -59,7 +59,10 @@ function frame() {
   players.forEach((p, i) => drawStick(currentPoseByPlayer[i] || FULL('hands-up'), 480 + i * 115, 62, COLORS[i], p.name));
   ctx.fillStyle = '#b3a6cc'; ctx.font = '14px system-ui';
   ctx.fillText(routine ? `t=${Math.floor(t)}s / ${routine.durationSec}s - psytrance set @ ${routine.bpm} BPM` : '', 16, 24);
-  if (t > (routine?.durationSec || 0)) { playing = false; ctx.fillText('SET COMPLETE - GG', 380, 280); }
+  if (t > (routine?.durationSec || 0)) {
+    for (const entry of routine.routine) for (const p of players) p.closeAll([entry]);
+    playing = false; ctx.fillText('SET COMPLETE - GG', 380, 280);
+  }
   renderScores();
   if (playing) requestAnimationFrame(frame);
 }
