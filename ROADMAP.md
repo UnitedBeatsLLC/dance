@@ -19,6 +19,6 @@ Authority: `docs/DESIGN.md` (v0.5.0 shipped 2026-11-30). Shipped: v0.1.0 core, v
 No VISION.md/DEPLOY.md/CHANGELOG.md in repo; not inventing them here. Version string source stays `VERSION.md` + `game/package.json`.
 
 ## Claims discipline (loop)
-- Verified this pass (2026-12-22): 20/20 gate, git sync, server smoke, pinned Edge audit crawl (console 0, errors 0, no 4xx/5xx), join/tap/state read-backs, API edge cases.
-- Reported (not verified this pass): signed-out human walk, canvas-silhouette pixel paint (logic ran, no screenshot).
+- Verified this pass (escalated shell, 2026-12-22): 20/20 gate, git sync, server smoke (`/` 200, `/controller.html` 200, `/test` 404, health ok, join/state read-back, 5th-join room-full), secrets scan, P0 static checks, Edge `:9222` list-only Muse thread + DANCE Controller presence; user tabs untouched.
+- Reported (prior escalated 2026-12-22 passes, not re-verified this pass): pinned Edge audit crawl (console 0, errors 0, no 4xx/5xx), full join/tap/state roundtrip, pixel paint + first-time human walk.
 - Proposed: P4 scope stays observation until Robert call. Muse.ai sweep needs 2-model unanimous pass + Robert go-ahead (NOT sent).

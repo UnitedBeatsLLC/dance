@@ -12,6 +12,17 @@ const COLORS = ['#c084fc', '#4ade80', '#facc15', '#7dd3fc'];
 let routine = null, players = [], startAt = 0, audioCtx = null, playing = false;
 let currentPoseByPlayer = players.map(() => null);
 let phoneNames = []; // phone dancer name by TV slot, from /api/tv/state polls
+let starting = false; // guards overlapping START presses (incl. backgrounded tabs)
+let wallStart = 0; // backup-clock anchor when AudioContext stays suspended
+// Unified clock: audio clock when it runs, wall clock otherwise, so a blocked
+// AudioContext can never freeze scoring silently (prior hang: currentTime stuck).
+const nowSec = () => (audioCtx && audioCtx.state === 'running')
+  ? audioCtx.currentTime
+  : (performance.now() - wallStart) / 1000;
+const resumeWithTimeout = (ctx, ms = 1500) => Promise.race([
+  ctx.resume(),
+  new Promise((_, reject) => setTimeout(() => reject(new Error('audio-timeout')), ms)),
+]);
 
 function drawStick(pose, cx, scale, color, label) {
   if (!pose) return;
@@ -34,7 +45,7 @@ const FULL = id => {
 
 function currentEntry() {
   if (!routine || !playing) return null;
-  const t = audioCtx.currentTime - startAt;
+  const t = nowSec() - startAt;
   return routine.routine.find(e => t >= e.time && t < e.time + e.windowSec) || null;
 }
 function renderScores() {
@@ -57,7 +68,7 @@ function frame() {
   if (!playing) return;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   const entry = currentEntry();
-  const t = audioCtx.currentTime - startAt;
+  const t = nowSec() - startAt;
   if (entry) {
     const moveName = moveById(entry.moveId).name.toUpperCase();
     ctx.fillStyle = '#ffffff'; ctx.font = 'bold 44px system-ui';
@@ -91,17 +102,34 @@ function frame() {
   if (playing) requestAnimationFrame(frame);
 }
 async function start() {
-  if (!audioCtx) audioCtx = new AudioContext();
-  await audioCtx.resume();
-  routine = generateRoutine({ bpm: Number($('bpm').value), minutes: Number($('minutes').value), seed: 7 });
-  const n = Math.min(4, Math.max(1, Number($('players').value)));
-  players = Array.from({ length: n }, (_, i) => new PlayerTracker(`Dancer ${i + 1}`));
-  currentPoseByPlayer = players.map(() => null);
-  phoneNames = players.map(() => null);
-  if ($('nextUp')) $('nextUp').textContent = 'Next: get ready…';
-  if (typeof zoneAssigner !== 'undefined') zoneAssigner.reset();
-  startAt = audioCtx.currentTime + 1;
-  playing = true; frame();
+  if (starting) {
+    if ($('nextUp')) $('nextUp').textContent = 'Still starting… one moment.';
+    return;
+  }
+  starting = true;
+  try {
+    if ($('nextUp')) $('nextUp').textContent = 'Starting audio…';
+    wallStart = performance.now(); // anchor backup clock before the resume race
+    try {
+      if (!audioCtx) audioCtx = new AudioContext();
+      await resumeWithTimeout(audioCtx, 1500);
+    } catch { /* fall through to the state check below */ }
+    const audioLive = !!(audioCtx && audioCtx.state === 'running');
+    if (!audioLive && $('nextUp')) {
+      $('nextUp').textContent = 'Audio blocked — running silent, scores still count. Click the page, then START again for sound.';
+    }
+    routine = generateRoutine({ bpm: Number($('bpm').value), minutes: Number($('minutes').value), seed: 7 });
+    const n = Math.min(4, Math.max(1, Number($('players').value)));
+    players = Array.from({ length: n }, (_, i) => new PlayerTracker(`Dancer ${i + 1}`));
+    currentPoseByPlayer = players.map(() => null);
+    phoneNames = players.map(() => null);
+    if (audioLive && $('nextUp')) $('nextUp').textContent = 'Next: get ready…';
+    if (typeof zoneAssigner !== 'undefined') zoneAssigner.reset();
+    startAt = nowSec() + 1;
+    playing = true; frame();
+  } finally {
+    starting = false;
+  }
 }
 // Real-pose hooks. MediaPipe multi-pose calls __dancePersons with every person
 // found in the frame; ZoneAssigner keeps dancers in stable slots across frames

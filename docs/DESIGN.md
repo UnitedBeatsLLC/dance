@@ -1,6 +1,6 @@
 # DANCE — Design v0.5.0
 
-Authoritative design (United Beats LLC). Status: v0.5.0 shipped and tested (17/17); P1 camera pipeline + zone splitting and P2 phone controllers + set builder are done. Mirror mode remains the always-available fallback.
+Authoritative design (United Beats LLC). Status: v0.5.0 shipped and tested (17/17), plus P0 fixes gate 20/20 and P3 living-room display polish implemented + live-verified 2026-12-22; P1 camera pipeline + zone splitting, P2 phone controllers + set builder, and P3 display polish are done. Mirror mode remains the always-available fallback.
 
 ## Concept
 
@@ -23,4 +23,4 @@ Privacy note: camera frames are processed on-device; no video leaves the TV by d
 
 ## Roadmap
 
-P1 (done): MediaPipe Pose wiring (`game/posefeed.js`) + dancer-zone splitting (`game/zones.js`, v0.2.0/v0.2.1/v0.3.0); P2 (done): phone controllers (v0.4.0 room + server API + TV poll) and set builder (v0.5.0: 5 psytrance presets Warm-Up 128/30, Classic 142/60, Peak 145/45, Marathon 140/90, Chill 122/20 + custom BPM/minutes with Classic fallback, `presetById` in `game/moves.js` wired to `game/index.html` + `game/game.js`); P3 (next): living-room display polish (big-screen typography, phrase preview silhouettes); P4 (Robert-confirm): song/set licensing for commercial venues. Just Dance/Dance Evolution are *format inspiration* — no Ubisoft/Konami assets, choreography, or branding ship here.
+P1 (done): MediaPipe Pose wiring (`game/posefeed.js`) + dancer-zone splitting (`game/zones.js`, v0.2.0/v0.2.1/v0.3.0); P2 (done): phone controllers (v0.4.0 room + server API + TV poll) and set builder (v0.5.0: 5 psytrance presets Warm-Up 128/30, Classic 142/60, Peak 145/45, Marathon 140/90, Chill 122/20 + custom BPM/minutes with Classic fallback, `presetById` in `game/moves.js` wired to `game/index.html` + `game/game.js`); P3 (done 2026-12-22): living-room display polish (big-screen typography 44px/20px, Next 4-move preview + dim canvas silhouettes via renderPreview); P4 (Robert-confirm): song/set licensing for commercial venues. Just Dance/Dance Evolution are *format inspiration* — no Ubisoft/Konami assets, choreography, or branding ship here.
