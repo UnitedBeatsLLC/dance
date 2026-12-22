@@ -2,10 +2,10 @@
 
 Source of truth: docs/DESIGN.md (v0.5.0 shipped: P1 camera pipeline + zones, P2 phone controllers + set builder). Tiers + milestones: ROADMAP.md. Latest status: HANDOFF.md (2026-12-21).
 
-Claims: prior 20/20 gate is reported-not-verified when shell is down; live crawl/console/network/read-backs need Edge audit tab; Muse.ai sweep needs 2-model pass + Robert go-ahead.
+Claims: 20/20 gate + live crawl/console/network/read-backs verified this pass (2026-12-22 pinned Edge audit); signed-out human walk + silhouette pixels unverified; Muse.ai sweep needs 2-model pass + Robert go-ahead (NOT sent).
 
 - [x] Verify: `node tools/verify.mjs game` green 2026-12-21 (escalated shell): 20/20 pass — 17 carried + dir-404 + slot-stability + closeAll-final-move. Parser fixed for Node 22 `ℹ` summary format.
-- [ ] P3 (next): living-room display polish — big-screen typography, phrase preview silhouettes
+- [x] P3 (implemented + live-verified 2026-12-22): living-room display polish — big-screen typography (44px current move, 20px timer, 1.25rem scores, 1400px+ media query), phrase preview silhouettes (`#nextUp` + 4 dim canvas silhouettes via `renderPreview`). P0/one-UI preserved. Pinned Edge audit crawl: console 0, errors 0, no 4xx/5xx, scores + join/tap/state roundtrip live. Canvas-silhouette pixels not screenshot-checked.
 - [ ] P4 (Robert-confirm before starting): song/set licensing for commercial venues
 - [x] `engines/` story (decided 2026-12-13): keep absent, init on demand — full-text search shows no file under `game/`, `tools/`, or root config references an `engines/` directory (only HANDOFF/PLAN mention gitlinks; `game/package.json` `engines` is the Node >=22 field). No action unless heavy-engine work starts.
 

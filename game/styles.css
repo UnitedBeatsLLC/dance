@@ -8,4 +8,14 @@ button { background:#c084fc; border:0; border-radius:.4rem; padding:.6rem; font-
 .small { font-size:.8rem; color:#b3a6cc; }
 .hidden { display:none; }
 #cam { width:250px; border-radius:.5rem; }
-.score { background:#1a1428; border-radius:.4rem; padding:.45rem .6rem; margin:.3rem 0; }
+.score { background:#1a1428; border-radius:.4rem; padding:.45rem .6rem; margin:.3rem 0; font-size:1.25rem; line-height:1.35; }
+.score strong { font-size:1.6rem; }
+.score.preview { border-left:4px solid #f0abfc; color:#f5d0fe; font-weight:700; }
+#nextUp { letter-spacing:.04em; }
+@media (min-width: 1400px) {
+  body { font-size:18px; }
+  h1 { font-size:2.2rem; }
+  .score { font-size:1.4rem; }
+  aside { min-width:320px; }
+  canvas { width:min(68vw, 1100px); height:auto; }
+}

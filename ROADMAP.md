@@ -13,12 +13,12 @@ Authority: `docs/DESIGN.md` (v0.5.0 shipped 2026-11-30). Shipped: v0.1.0 core, v
 - [x] P1: camera pipeline + zone splitting (v0.2.x/v0.3.0)
 - [x] P2: phone controllers (v0.4.0) + set builder presets (v0.5.0)
 - [x] P0 fixes: TODO (a)(b)(c) + verify green 20/20 (2026-12-21, escalated shell)
-- [ ] P3: display polish (needs Edge CDP route crawl + Muse.ai sweep first)
+- [x] P3: display polish implemented + live-verified 2026-12-22 (pinned Edge audit crawl: console 0, errors 0, no net failures, scores + join/tap/state roundtrip live; canvas-silhouette pixels not screenshot-checked)
 - [ ] P4: licensing (Robert-confirm; no work started)
 
 No VISION.md/DEPLOY.md/CHANGELOG.md in repo; not inventing them here. Version string source stays `VERSION.md` + `game/package.json`.
 
 ## Claims discipline (loop)
-- Reported (not verified this pass when shell down): prior 20/20 gate (2026-12-21), git sync, server smoke.
-- Verified only via live Edge audit tab: route crawl, console/network errors, write read-backs, signed-out human walk.
-- Proposed: P3/P4 scope notes stay observations until live crawl + Robert call. Muse.ai sweep needs 2-model unanimous pass + Robert go-ahead.
+- Verified this pass (2026-12-22): 20/20 gate, git sync, server smoke, pinned Edge audit crawl (console 0, errors 0, no 4xx/5xx), join/tap/state read-backs, API edge cases.
+- Reported (not verified this pass): signed-out human walk, canvas-silhouette pixel paint (logic ran, no screenshot).
+- Proposed: P4 scope stays observation until Robert call. Muse.ai sweep needs 2-model unanimous pass + Robert go-ahead (NOT sent).

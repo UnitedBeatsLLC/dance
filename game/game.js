@@ -24,7 +24,7 @@ function drawStick(pose, cx, scale, color, label) {
   seg('leftShoulder', 'leftHip'); seg('rightShoulder', 'rightHip');
   seg('leftHip', 'leftKnee'); seg('leftKnee', 'leftAnkle');
   seg('rightHip', 'rightKnee'); seg('rightKnee', 'rightAnkle');
-  ctx.fillStyle = color; ctx.font = 'bold 15px system-ui'; ctx.textAlign = 'center';
+  ctx.fillStyle = color; ctx.font = 'bold 18px system-ui'; ctx.textAlign = 'center';
   ctx.fillText(label, cx, 545); ctx.textAlign = 'left';
 }
 const FULL = id => {
@@ -46,13 +46,29 @@ function renderScores() {
   const joined = phoneNames.filter(Boolean);
   $('phones').textContent = joined.length ? `Phones: ${joined.join(', ')}` : 'Phones: none joined';
 }
+function renderPreview(entry) {
+  const el = $('nextUp');
+  if (!entry || !routine) { if (el) el.textContent = 'Next: —'; return []; }
+  const upcoming = routine.routine.slice(entry.index + 1, entry.index + 5);
+  if (el) el.textContent = upcoming.length ? `Next: ${upcoming.map(e => moveById(e.moveId).name).join(' → ')}` : 'Next: final move — finish strong!';
+  return upcoming;
+}
 function frame() {
   if (!playing) return;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   const entry = currentEntry();
   const t = audioCtx.currentTime - startAt;
   if (entry) {
-    drawStick(FULL(entry.moveId), 240, 150, '#ffffff', moveById(entry.moveId).name.toUpperCase());
+    const moveName = moveById(entry.moveId).name.toUpperCase();
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 44px system-ui';
+    ctx.fillText(moveName, 16, 70);
+    drawStick(FULL(entry.moveId), 240, 150, '#ffffff', moveName);
+    const upcoming = renderPreview(entry);
+    upcoming.forEach((e, k) => {
+      ctx.globalAlpha = 0.5 - k * 0.08;
+      drawStick(FULL(e.moveId), 640 + k * 78, 30, '#f0abfc', '');
+      ctx.globalAlpha = 1;
+    });
     // feed + close windows
     for (let i = 0; i < players.length; i++) {
       players[i].feed(entry, currentPoseByPlayer[i]);
@@ -61,11 +77,15 @@ function frame() {
     }
   }
   players.forEach((p, i) => drawStick(currentPoseByPlayer[i] || FULL('hands-up'), 480 + i * 115, 62, COLORS[i], p.name));
-  ctx.fillStyle = '#b3a6cc'; ctx.font = '14px system-ui';
+  ctx.fillStyle = '#b3a6cc'; ctx.font = 'bold 20px system-ui';
   ctx.fillText(routine ? `t=${Math.floor(t)}s / ${routine.durationSec}s - psytrance set @ ${routine.bpm} BPM` : '', 16, 24);
   if (t > (routine?.durationSec || 0)) {
     for (const entry of routine.routine) for (const p of players) p.closeAll([entry]);
-    playing = false; ctx.fillText('SET COMPLETE - GG', 380, 280);
+    playing = false;
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 52px system-ui';
+    ctx.fillText('SET COMPLETE - GG', 240, 280);
+    const el = $('nextUp');
+    if (el) el.textContent = 'Next: —';
   }
   renderScores();
   if (playing) requestAnimationFrame(frame);
@@ -78,6 +98,7 @@ async function start() {
   players = Array.from({ length: n }, (_, i) => new PlayerTracker(`Dancer ${i + 1}`));
   currentPoseByPlayer = players.map(() => null);
   phoneNames = players.map(() => null);
+  if ($('nextUp')) $('nextUp').textContent = 'Next: get ready…';
   if (typeof zoneAssigner !== 'undefined') zoneAssigner.reset();
   startAt = audioCtx.currentTime + 1;
   playing = true; frame();
